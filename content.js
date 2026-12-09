@@ -95,4 +95,81 @@ const portfolio = {
             image: ""
         }
     ]
+    lab: [
+    {
+        title: "Lab Photo 1",
+        caption: "",
+        image: "photos/lab1.jpg"
+    },
+    {
+        title: "Lab Photo 2",
+        caption: "",
+        image: "photos/lab2.jpg"
+    },
+    {
+        title: "Lab Photo 3",
+        caption: "",
+        image: "photos/lab3.jpg"
+    },
+    {
+        title: "Lab Photo 4",
+        caption: "",
+        image: "photos/lab4.jpg"
+    },
+    {
+        title: "Lab Photo 5",
+        caption: "",
+        image: "photos/lab5.jpg"
+    },
+    {
+        title: "Lab Photo 6",
+        caption: "",
+        image: "photos/lab6.jpg"
+    },
+    {
+        title: "Lab Photo 7",
+        caption: "",
+        image: "photos/lab7.jpg"
+    },
+    {
+        title: "Lab Photo 8",
+        caption: "",
+        image: "photos/lab8.jpg"
+    },
+    {
+        title: "Lab Photo 9",
+        caption: "",
+        image: "photos/lab9.jpg"
+    },
+    {
+        title: "Lab Photo 10",
+        caption: "",
+        image: "photos/lab10.jpg"
+    },
+    {
+        title: "Lab Photo 11",
+        caption: "",
+        image: "photos/lab11.jpg"
+    },
+    {
+        title: "Lab Photo 12",
+        caption: "",
+        image: "photos/lab12.jpg"
+    },
+    {
+        title: "Lab Photo 13",
+        caption: "",
+        image: "photos/lab13.jpg"
+    },
+    {
+        title: "Lab Photo 14",
+        caption: "",
+        image: "photos/lab14.jpg"
+    },
+    {
+        title: "Lab Photo 15",
+        caption: "",
+        image: "photos/lab15.jpg"
+    }
+    ]
 };

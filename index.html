@@ -461,6 +461,7 @@
             <a href="#challenges">Challenges</a>
             <a href="#assignments">Assignments</a>
             <a href="#final">Final project</a>
+            <a href="#lab">Lab</a>
         </nav>
     </header>
 
@@ -600,6 +601,13 @@
 
             </div>
 
+        </section>
+
+        <section id="lab">
+        <h2>Lab</h2>
+        <p>A collection of photographs from my lab sessions.</p>
+
+        <div class="gallery" id="lab-gallery"></div>
         </section>
 
     </main>
@@ -774,7 +782,8 @@
             'about',
             'challenges',
             'assignments',
-            'final'
+            'final',
+            'lab'
         ]) {
             portfolio[key].forEach(item => {
                 card(item, key + '-gallery');
