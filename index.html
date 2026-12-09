@@ -596,6 +596,321 @@ section[hidden] {
         height: 280px;
     }
 }
+    /* Modern floating photo viewer */
+
+#viewer {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: min(1000px, 92vw);
+    max-width: 92vw;
+    max-height: 96dvh;
+    color: white;
+    overflow: auto;
+    scrollbar-width: none;
+}
+
+#viewer::-webkit-scrollbar {
+    display: none;
+}
+
+#viewer::backdrop {
+    background: rgba(20, 14, 27, 0.88);
+    backdrop-filter: blur(14px);
+}
+
+#viewer[open] {
+    animation: viewerAppear 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes viewerAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Photograph without grey bars or borders */
+
+#viewer-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+#viewer-photo .placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: auto;
+    background: transparent;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+}
+
+#viewer-photo img {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 70dvh;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 6px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Modern typography */
+
+#viewer-title {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+#viewer-caption {
+    text-align: center;
+    max-width: 700px;
+    margin: 18px auto;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+#viewer .dialogtop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Minimal circular controls */
+
+#viewer button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: background 0.2s, transform 0.2s;
+}
+
+#viewer button:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.08);
+}
+
+#viewer .controls {
+    justify-content: center;
+    gap: 24px;
+    margin: 15px 0;
+}
+
+#counter {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+body:has(#viewer[open]) {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    #viewer-photo img {
+        max-height: 60dvh;
+    }
+
+    #viewer-title {
+        font-size: 20px;
+    }
+
+    #viewer-caption {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #viewer[open] {
+        animation: none;
+    }
+}   
+    .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #54374e;
+    text-decoration: none;
+}
+
+.btn::after {
+    content: "↗";
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: var(--purple);
+    border-radius: 50%;
+    font-size: 23px;
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.btn:hover {
+    background: transparent;
+}
+
+.btn:hover::after {
+    transform: rotate(45deg) scale(1.1);
+    background: var(--pink);
+}
+    /* Lab accordion gallery */
+
+.accordion-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.accordion-row {
+    display: flex;
+    gap: 10px;
+    height: 420px;
+    width: 100%;
+}
+
+.accordion-row .photo {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+    background: transparent;
+    cursor: pointer;
+
+    transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-row .photo.active {
+    flex: 5;
+}
+
+.accordion-row .photo:hover {
+    transform: none;
+}
+
+.accordion-row .placeholder {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    overflow: hidden;
+}
+
+.accordion-row .placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(65%) brightness(0.8);
+
+    transition: filter 0.5s ease,
+                transform 0.65s ease;
+}
+
+.accordion-row .photo.active img {
+    filter: grayscale(0%) brightness(1);
+}
+
+.accordion-row .photo.active:hover img {
+    transform: scale(1.03);
+}
+
+/* Gradient behind photograph titles */
+
+.accordion-row .photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 55%,
+        rgba(0, 0, 0, 0.7)
+    );
+    pointer-events: none;
+}
+
+/* Animated photograph titles */
+
+.accordion-row .photo h3 {
+    position: absolute;
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+    margin: 0;
+    color: white;
+    font-size: 21px;
+    font-weight: 500;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition: opacity 0.35s ease,
+                transform 0.45s ease;
+}
+
+.accordion-row .photo.active h3 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.accordion-row .photo p {
+    display: none;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .accordion-row {
+        flex-direction: column;
+        height: 580px;
+        gap: 8px;
+    }
+
+    .accordion-row .photo {
+        min-height: 0;
+    }
+
+    .accordion-row .photo h3 {
+        font-size: 17px;
+        bottom: 15px;
+        left: 15px;
+    }
+}
     </style>
 </head>
 
@@ -774,7 +1089,7 @@ section[hidden] {
         <h2>Lab</h2>
         <p>A collection of photographs from my lab sessions.</p>
 
-        <div class="gallery" id="lab-gallery"></div>
+        <div id="lab-gallery" class="accordion-gallery"></div>
         </section>
 
     </main>
@@ -790,15 +1105,33 @@ section[hidden] {
 
     <dialog id="viewer" aria-labelledby="viewer-title">
 
-        <div class="dialogtop">
+    <div class="dialogtop">
+        <h3 id="viewer-title"></h3>
 
-            <h3 id="viewer-title"></h3>
+        <button id="close" aria-label="Close photograph">
+            ×
+        </button>
+    </div>
 
-            <button id="close" aria-label="Close photograph">
-                Close ×
-            </button>
+    <div id="viewer-photo" class="dialog-photo"></div>
 
-        </div>
+    <p id="viewer-caption"></p>
+
+    <div class="controls">
+
+        <button id="prev" aria-label="Previous photograph">
+            ←
+        </button>
+
+        <span id="counter"></span>
+
+        <button id="next" aria-label="Next photograph">
+            →
+        </button>
+
+    </div>
+
+</dialog>
 
         <div id="viewer-photo" class="dialog-photo"></div>
 
@@ -1178,6 +1511,58 @@ section[hidden] {
         arrangeCards();
         updateRotation();
         requestAnimationFrame(animate);
+    })();
+</script>
+<script>
+    (() => {
+        const gallery = document.getElementById("lab-gallery");
+
+        const photos = [
+            ...gallery.querySelectorAll(".photo")
+        ];
+
+        const photosPerRow = 5;
+
+        gallery.replaceChildren();
+
+        for (let i = 0; i < photos.length; i += photosPerRow) {
+
+            const row = document.createElement("div");
+
+            row.className = "accordion-row";
+
+            const group = photos.slice(i, i + photosPerRow);
+
+            const defaultIndex = Math.floor(group.length / 2);
+
+            function expandPhoto(selected) {
+                group.forEach(photo => {
+                    photo.classList.toggle(
+                        "active",
+                        photo === selected
+                    );
+                });
+            }
+
+            group.forEach((photo, index) => {
+
+                row.appendChild(photo);
+
+                if (index === defaultIndex) {
+                    photo.classList.add("active");
+                }
+
+                photo.addEventListener("mouseenter", () => {
+                    expandPhoto(photo);
+                });
+
+                photo.addEventListener("focus", () => {
+                    expandPhoto(photo);
+                });
+            });
+
+            gallery.appendChild(row);
+        }
     })();
 </script>
 </body>
