@@ -491,6 +491,111 @@ main > section[hidden],
 section[hidden] {
     display: none !important;
 }
+/* Final Project — 3D Circular Carousel */
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    perspective: 1800px;
+    border-radius: 12px;
+}
+
+#final-gallery {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+#final-gallery .photo {
+    position: absolute;
+    width: var(--card-width, 200px);
+    top: 0;
+    left: 0;
+    padding: 8px;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    transition: none;
+    cursor: pointer;
+
+    transform:
+        translate(-50%, -50%)
+        rotateY(var(--angle))
+        translateZ(var(--radius));
+}
+
+#final-gallery .photo:hover {
+    box-shadow: 0 10px 30px #70508040;
+}
+
+#final-gallery .placeholder {
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+}
+
+#final-gallery .photo h3 {
+    text-align: center;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+#final-gallery .photo p {
+    display: none;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.carousel-controls button {
+    background: white;
+    color: #54374e;
+    border: 1px solid #cfc0de;
+    border-radius: 25px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.carousel-controls button:hover {
+    background: var(--pink);
+}
+
+.carousel-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* Display the full photograph in the lightbox */
+
+.dialog-photo img {
+    object-fit: contain;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 760px) {
+    .carousel-container {
+        height: 340px;
+        perspective: 1000px;
+    }
+}
+
+@media (max-width: 450px) {
+    .carousel-container {
+        height: 280px;
+    }
+}
     </style>
 </head>
 
@@ -527,7 +632,7 @@ section[hidden] {
             <div>
                 <span class="tag">Photography portfolio</span>
 
-                <h1>Capturing every<em>little moment</em></h1>
+                <h1>Capturing every <em>little moment</em></h1>
 
                 <p class="lead">
                     A collection of silly ideas, curious little moments
@@ -650,7 +755,19 @@ section[hidden] {
                     its development and the final photographs.
                 </p>
 
-                <div class="gallery" id="final-gallery"></div>
+                <div class="carousel-container">
+                <div id="final-gallery"></div>
+            </div>
+
+            <div class="carousel-controls">
+                <button id="rotate-left">←</button>
+                <button id="rotate-pause">Pause</button>
+                <button id="rotate-right">→</button>
+            </div>
+
+            <p class="carousel-hint">
+                Click any photograph to view it in full.
+            </p>
 
             </div>
 
@@ -941,6 +1058,130 @@ section[hidden] {
     });
 
     showPage(window.location.hash.slice(1) || "home");
+</script>
+<script>
+    (() => {
+        const ring = document.getElementById("final-gallery");
+        const container = document.querySelector(".carousel-container");
+        const cards = [...ring.querySelectorAll(".photo")];
+        const pauseButton = document.getElementById("rotate-pause");
+
+        if (!cards.length) return;
+
+        const count = cards.length;
+        const step = 360 / count;
+
+        let rotation = 0;
+        let direction = -1;
+        let hovered = false;
+        let lastTime = null;
+
+        let paused = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        pauseButton.textContent = paused ? "Play" : "Pause";
+
+        function arrangeCards() {
+            const width = container.clientWidth;
+
+            if (!width) return;
+
+            const cardWidth = Math.min(
+                220,
+                Math.max(85, width / 5)
+            );
+
+            const radius = (cardWidth + 15) /
+                (2 * Math.sin(Math.PI / count));
+
+            cards.forEach((card, index) => {
+                card.style.setProperty(
+                    "--angle",
+                    `${index * step}deg`
+                );
+
+                card.style.setProperty(
+                    "--radius",
+                    `${radius}px`
+                );
+
+                card.style.setProperty(
+                    "--card-width",
+                    `${cardWidth}px`
+                );
+            });
+        }
+
+        function updateRotation() {
+            ring.style.transform =
+                `rotateY(${rotation}deg)`;
+        }
+
+        function animate(time) {
+            const delta = lastTime === null
+                ? 0
+                : Math.min((time - lastTime) / 1000, 0.05);
+
+            lastTime = time;
+
+            const viewer = document.getElementById("viewer");
+            const finalSection = document.getElementById("final");
+
+            if (
+                !paused &&
+                !hovered &&
+                !ring.contains(document.activeElement) &&
+                !viewer.open &&
+                !finalSection.hidden
+            ) {
+                rotation = (rotation + direction * 14 * delta) % 360;
+                updateRotation();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        container.addEventListener("mouseenter", () => {
+            hovered = true;
+        });
+
+        container.addEventListener("mouseleave", () => {
+            hovered = false;
+        });
+
+        document.getElementById("rotate-left")
+            .addEventListener("click", () => {
+                direction = -1;
+                rotation -= step;
+                updateRotation();
+            });
+
+        document.getElementById("rotate-right")
+            .addEventListener("click", () => {
+                direction = 1;
+                rotation += step;
+                updateRotation();
+            });
+
+        pauseButton.addEventListener("click", () => {
+            paused = !paused;
+            pauseButton.textContent = paused ? "Play" : "Pause";
+        });
+
+        cards.forEach((card, index) => {
+            card.addEventListener("focus", () => {
+                rotation = -index * step;
+                updateRotation();
+            });
+        });
+
+        new ResizeObserver(arrangeCards).observe(container);
+
+        arrangeCards();
+        updateRotation();
+        requestAnimationFrame(animate);
+    })();
 </script>
 </body>
 </html>
