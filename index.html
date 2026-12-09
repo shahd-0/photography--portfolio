@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Never Quite Grown Up — Photography</title>
+
+    <style>
+        :root {
+            --pink: #f6dce6;
+            --blue: #e2edf9;
+            --purple: #eae2f5;
+            --ink: #34303b;
+            --muted: #686170;
+            --line: #d9ccd8;
+            --paper: #fff9fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 16px/1.75 system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #795aa9;
+            outline-offset: 5px;
+        }
+
+        /* Navigation */
+
+        header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 23px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-size: 14px;
+            text-decoration: none;
+            color: var(--muted);
+        }
+
+        nav a:hover {
+            color: #7755a1;
+            text-decoration: underline;
+        }
+
+        /* General layout */
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 75px 0;
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 20px;
+        }
+
+        h1, h2, h3, p {
+            margin: 0;
+        }
+
+        h1, h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 400;
+            letter-spacing: -0.045em;
+            line-height: 1.08;
+        }
+
+        h1 {
+            font-size: clamp(45px, 6.5vw, 88px);
+            margin: 16px 0 25px;
+        }
+
+        h1 em {
+            font-weight: 400;
+            color: #a26b90;
+        }
+
+        h2 {
+            font-size: clamp(36px, 4.5vw, 58px);
+            margin-bottom: 17px;
+        }
+
+        h3 {
+            line-height: 1.35;
+            font-weight: 550;
+        }
+
+        /* Homepage */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+            padding-top: 65px;
+            min-height: 530px;
+        }
+
+        .hero-art {
+            padding: 0;
+        }
+
+        .tag, .eyebrow {
+            display: block;
+            color: #76617e;
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 580px;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: var(--purple);
+            border: 1px solid #cfc0de;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--pink);
+        }
+
+        .sticker, .tape {
+            display: none;
+        }
+
+        /* Photography cards */
+
+        .photo {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 1px solid #e7dfe7;
+            border-radius: 3px;
+            padding: 10px 10px 17px;
+            text-align: left;
+            color: inherit;
+            box-shadow: 0 4px 18px #4834520a;
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+        }
+
+        .photo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px #48345216;
+        }
+
+        .placeholder {
+            aspect-ratio: 4/3;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--tone, #eae2f5);
+            border: 0;
+        }
+
+        .placeholder svg {
+            width: 35%;
+            height: 35%;
+            opacity: 0.52;
+            max-height: 100px;
+        }
+
+        .placeholder img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder small {
+            position: absolute;
+            bottom: 12px;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            color: #62566f;
+        }
+
+        .photo h3 {
+            margin: 13px 4px 4px;
+            font-size: 18px;
+        }
+
+        .photo p {
+            margin: 0 4px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .hero .placeholder {
+            aspect-ratio: 4/5;
+        }
+
+        /* About me */
+
+        .split {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .split .photo {
+            max-width: 380px;
+        }
+
+        .split .placeholder {
+            aspect-ratio: 3/4;
+        }
+
+        /* Galleries */
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .section-head p {
+            max-width: 430px;
+            color: var(--muted);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: start;
+        }
+
+        #challenges {
+            background: linear-gradient(
+                0deg, var(--paper), #e2edf94d
+            );
+            padding-inline: 18px;
+        }
+
+        #assignments {
+            background: linear-gradient(
+                0deg, var(--paper), #f6dce64d
+            );
+            padding-inline: 18px;
+        }
+
+        /* Final project */
+
+        .project {
+            background: var(--purple);
+            padding: clamp(20px, 4vw, 45px);
+            border-radius: 4px;
+        }
+
+        .project .gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .project .placeholder {
+            aspect-ratio: 16/10;
+        }
+
+        /* Footer */
+
+        footer {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Enlarged photograph viewer */
+
+        dialog {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--paper);
+            color: var(--ink);
+            padding: 22px;
+            width: min(820px, 94vw);
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        dialog::backdrop {
+            background: #292532bf;
+        }
+
+        .dialogtop, .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dialogtop button, .controls button {
+            background: var(--purple);
+            border: 1px solid #cfc0de;
+            border-radius: 3px;
+            padding: 7px 15px;
+            cursor: pointer;
+        }
+
+        .dialog-photo {
+            margin: 15px 0;
+        }
+
+        .dialog-photo .placeholder {
+            max-height: 55vh;
+        }
+
+        .dialog-photo img {
+            object-fit: contain;
+            background: #333039;
+        }
+
+        .controls {
+            margin-top: 15px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 760px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .hero, .split {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero {
+                min-height: 0;
+                padding-top: 40px;
+            }
+
+            .hero-art, .split .photo {
+                max-width: 440px;
+                margin: auto;
+                width: 100%;
+            }
+
+            .hero .placeholder {
+                aspect-ratio: 4/3;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            section {
+                padding: 48px 0;
+            }
+        }
+
+        @media (max-width: 450px) {
+            nav a {
+                font-size: 13px;
+            }
+
+            .gallery, .project .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <a class="logo" href="#home">
+            Photography portfolio
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="#about">About me</a>
+            <a href="#challenges">Challenges</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#final">Final project</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Homepage -->
+
+        <section class="hero" id="home">
+
+            <div>
+                <span class="tag">Photography portfolio</span>
+
+                <h1>Never quite <em>grown up.</em></h1>
+
+                <p class="lead">
+                    A collection of silly ideas, curious little moments
+                    and photographs that remind me how fun it is to see
+                    the world through younger eyes.
+                </p>
+
+                <a class="btn" href="#challenges">
+                    Explore my work
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <div id="hero-photo"></div>
+            </div>
+
+        </section>
+
+        <!-- About me -->
+
+        <section id="about">
+
+            <div class="split">
+
+                <div id="portrait"></div>
+
+                <div>
+                    <p class="eyebrow">
+                        The human behind the camera
+                    </p>
+
+                    <h2>About me</h2>
+
+                    <p class="lead">
+                        I'm a 21-year-old Computer Science student at
+                        Al Akhawayn University with a soft spot for
+                        photography, humor and imagination.
+
+                        My camera lets me reconnect with my younger
+                        self and turn playful ideas into little visual
+                        stories.
+
+                        This space is where I share what happens
+                        when curiosity gets the better of me.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="gallery"
+                 id="about-gallery"
+                 style="margin-top: 40px">
+            </div>
+
+        </section>
+
+        <!-- Challenges -->
+
+        <section id="challenges">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">
+                        Little creative experiments
+                    </p>
+
+                    <h2>Challenges</h2>
+                </div>
+
+                <p>
+                    Trying new ways to look at familiar things,
+                    one playful experiment at a time.
+                </p>
+
+            </div>
+
+            <div class="gallery"
+                 id="challenges-gallery">
+            </div>
+
+        </section>
+
+        <!-- Assignments -->
+
+        <section id="assignments">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">From the classroom</p>
+                    <h2>Assignments</h2>
+                </div>
+
+                <p>
+                    A space for coursework, discoveries and
+                    the photographs made along the way.
+                </p>
+
+            </div>
+
+            <div class="gallery"
+                 id="assignments-gallery">
+            </div>
+
+        </section>
+
+        <!-- Final project -->
+
+        <section id="final">
+
+            <div class="project">
+
+                <p class="eyebrow">The big idea</p>
+
+                <h2>Final project</h2>
+
+                <p class="lead">
+                    An exhibition-in-progress. Space for an idea,
+                    its development and the final photographs.
+                </p>
+
+                <div class="gallery" id="final-gallery"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        <span>Never Quite Grown Up · Photography</span>
+        <a href="#home">Back to top</a>
+    </footer>
+
+    <!-- Photo lightbox -->
+
+    <dialog id="viewer" aria-labelledby="viewer-title">
+
+        <div class="dialogtop">
+
+            <h3 id="viewer-title"></h3>
+
+            <button id="close" aria-label="Close photograph">
+                Close ×
+            </button>
+
+        </div>
+
+        <div id="viewer-photo" class="dialog-photo"></div>
+
+        <p id="viewer-caption"></p>
+
+        <div class="controls">
+            <button id="prev">Previous</button>
+            <span id="counter"></span>
+            <button id="next">Next</button>
+        </div>
+
+    </dialog>
+
+    <!-- Load photography content -->
+
+    <script src="content.js"></script>
+
+    <script>
+        const tones = [
+            '#f6dce6',
+            '#e2edf9',
+            '#eae2f5'
+        ];
+
+        const all = [];
+        let active = 0;
+
+        const dialog = document.querySelector('#viewer');
+
+        // Create an image or placeholder
+
+        function visual(item, i) {
+            const el = document.createElement('div');
+
+            el.className = 'placeholder';
+
+            el.style.setProperty(
+                '--tone',
+                tones[i % tones.length]
+            );
+
+            if (item.image) {
+                const img = document.createElement('img');
+
+                img.src = item.image;
+                img.alt = item.alt || item.title;
+                img.loading = 'lazy';
+
+                el.append(img);
+            } else {
+                el.innerHTML = `
+                    <svg viewBox="0 0 180 130"
+                         aria-hidden="true"
+                         fill="none"
+                         stroke="#20212a"
+                         stroke-width="3"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect x="25" y="24"
+                              width="130" height="85" rx="8"/>
+
+                        <circle cx="112" cy="47" r="10"/>
+
+                        <path d="M26 93 65 57 95 85 119 69 154 101"/>
+
+                        <path d="M13 17 5 8
+                                 M161 16 172 8
+                                 M164 116 175 124
+                                 M16 116 5 124"/>
+                    </svg>
+
+                    <small>Photo placeholder</small>
+                `;
+            }
+
+            return el;
+        }
+
+        // Create photography card with title and caption
+
+        function card(item, target) {
+            const i = all.push(item) - 1;
+
+            const b = document.createElement('button');
+
+            b.type = 'button';
+            b.className = 'photo photo-button';
+
+            b.setAttribute(
+                'aria-label',
+                'View ' + item.title
+            );
+
+            const tape = document.createElement('span');
+            tape.className = 'tape';
+
+            b.append(tape, visual(item, i));
+
+            const h = document.createElement('h3');
+            h.textContent = item.title;
+
+            const p = document.createElement('p');
+            p.textContent = item.caption;
+
+            b.append(h, p);
+
+            b.addEventListener('click', () => {
+                active = i;
+                render();
+                dialog.showModal();
+            });
+
+            document.getElementById(target).append(b);
+        }
+
+        // Display the selected photograph
+
+        function render() {
+            const item = all[active];
+
+            document.querySelector('#viewer-title')
+                .textContent = item.title;
+
+            document.querySelector('#viewer-caption')
+                .textContent = item.caption;
+
+            document.querySelector('#viewer-photo')
+                .replaceChildren(visual(item, active));
+
+            document.querySelector('#counter')
+                .textContent = (active + 1) + ' / ' + all.length;
+        }
+
+        // Navigate between photographs
+
+        function shift(n) {
+            active = (active + n + all.length) % all.length;
+            render();
+        }
+
+        // Generate the galleries
+
+        card(portfolio.hero, 'hero-photo');
+        card(portfolio.portrait, 'portrait');
+
+        for (const key of [
+            'about',
+            'challenges',
+            'assignments',
+            'final'
+        ]) {
+            portfolio[key].forEach(item => {
+                card(item, key + '-gallery');
+            });
+        }
+
+        // Lightbox controls
+
+        document.querySelector('#close').onclick = () => {
+            dialog.close();
+        };
+
+        document.querySelector('#prev').onclick = () => {
+            shift(-1);
+        };
+
+        document.querySelector('#next').onclick = () => {
+            shift(1);
+        };
+
+        dialog.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') {
+                shift(-1);
+            }
+
+            if (e.key === 'ArrowRight') {
+                shift(1);
+            }
+        });
+
+        dialog.addEventListener('click', e => {
+            if (e.target === dialog) {
+                const r = dialog.getBoundingClientRect();
+
+                if (
+                    e.clientX < r.left ||
+                    e.clientX > r.right ||
+                    e.clientY < r.top ||
+                    e.clientY > r.bottom
+                ) {
+                    dialog.close();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
