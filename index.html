@@ -882,6 +882,65 @@ section[hidden] {
             }
         });
     </script>
+    <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
 
+    const pages = [
+        "home",
+        "about",
+        "challenges",
+        "assignments",
+        "final",
+        "lab"
+    ];
+
+    function closeMenu() {
+        menu.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menu.classList.toggle("open");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    function showPage(pageId) {
+        if (!pages.includes(pageId)) {
+            pageId = "home";
+        }
+
+        pages.forEach(id => {
+            document.getElementById(id).hidden = id !== pageId;
+        });
+
+        document.querySelectorAll("#menu a").forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + pageId
+            );
+        });
+
+        closeMenu();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+    }
+
+    document.querySelectorAll("#menu a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("hashchange", () => {
+        showPage(window.location.hash.slice(1));
+    });
+
+    showPage(window.location.hash.slice(1) || "home");
+</script>
 </body>
 </html>
