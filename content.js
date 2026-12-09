@@ -75,24 +75,64 @@ const portfolio = {
 
     final: [
         {
-            title: "The concept",
-            caption: "Describe your final project's idea and inspiration.",
-            image: ""
+            title: "I Want to Be a Grown Up",
+            caption: "My sister's obsession with being a grown up",
+            image: "photos/I Wanna Be a Grown Up.jpg"
         },
         {
-            title: "The process",
-            caption: "Document your experiments and development.",
-            image: ""
+            title: "Wall of Fame",
+            caption: "My Sister's famous wall of fame, covered in her favorite kpop groups and some gen alpha memes",
+            image: "photos/Wall Of Fame.jpg"
         },
         {
-            title: "Final photograph",
-            caption: "Add a finished photograph and its story.",
-            image: ""
+            title: "12 Going on 20",
+            caption: "This image was inspired by the movie 13 Going on 30, where the main character is a 13 year old girl who wishes to be 30 and wakes up as a 30 year old woman. I wanted to capture the same idea of a young girl wishing to be older, but in my own way.",
+            image: "photos/12 Going on 20.jpg"
         },
         {
-            title: "Final photograph",
-            caption: "Add another image from your final series.",
-            image: ""
+            title: "What's In My Bag?",
+            caption: "Things you'd find  in my sister's bag, in a very realistic way.",
+            image: "photos/What's In My Bag.jpg"
+        },
+        {
+            title: "ChatGPT Is My BFF.",
+            caption: "A realistic recreation of a chat between my sister and ChatGPT, combining gen alpha humor and trust in AI.",
+            image: "photos/ChatGPT Is My BFF.jpg"
+        },
+        {
+            title: "I See it, I Like It, I Want It, I Got It.",
+            caption: "An obsession with snacks in one picture.",
+            image: "photos/I See it, I Like It, I Want It, I Got It.jpg"
+        },
+        {
+            title: "OOPS, I Burned It!",
+            caption: "Brownies dont' always turn out the way you want them to.",
+            image: "photos/OOPS, I Burned It.jpg"
+        },
+        {
+            title: "Did My Outfit Slay?",
+            caption: "Not everyone understands good style, yikes.",
+            image: "photos/Did My Outfit Slay.jpg"
+        },
+        {
+            title: "Dreaming of My Birthday Presents",
+            caption: "Surely, I will get the newest ipad for my birthday, right?",
+            image: "photos/Sleeping Beauty.jpg"
+        },
+        {
+            title: "Clock It",
+            caption: "No Comment, everyone should get it",
+            image: "photos/Clock It.jpg"
+        },
+        {
+            title: "In My Modeling Era",
+            caption: "Maybe Kendall Jenner should take some notes from my sister, she is a natural.",
+            image: "photos/In My Modeling Era.jpg"
+        },
+        {
+            title: "Five More Minutes!",
+            caption: "My sister's way of saying, 'I'm busy playing Roblox, don't bother me!'",
+            image: "photos/Just Five More Minutes.jpg"
         }
     ],
     lab: [
