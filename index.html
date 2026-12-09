@@ -444,6 +444,53 @@
                 transition: none !important;
             }
         }
+        #menu-toggle {
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    color: #54374e;
+    cursor: pointer;
+    padding: 10px;
+}
+
+#menu {
+    display: none;
+    position: fixed;
+    top: 75px;
+    right: 20px;
+    width: 220px;
+    max-width: calc(100vw - 40px);
+    background: #eae2f5;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#menu.open {
+    display: flex;
+}
+
+#menu a {
+    color: #54374e;
+    text-decoration: none;
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+#menu a:hover,
+#menu a.active {
+    background: #f6dce6;
+}
+
+main > section[hidden],
+section[hidden] {
+    display: none !important;
+}
     </style>
 </head>
 
@@ -456,13 +503,19 @@
             Photography portfolio
         </a>
 
-        <nav aria-label="Main navigation">
-            <a href="#about">About me</a>
-            <a href="#challenges">Challenges</a>
-            <a href="#assignments">Assignments</a>
-            <a href="#final">Final project</a>
-            <a href="#lab">Lab</a>
-        </nav>
+        <button id="menu-toggle" aria-label="Open menu"
+        aria-expanded="false" aria-controls="menu">
+    ☰
+</button>
+
+    <nav id="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#final">Final Project</a>
+        <a href="#lab">Lab</a>
+    </nav>
     </header>
 
     <main>
