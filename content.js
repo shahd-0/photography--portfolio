@@ -94,7 +94,7 @@ const portfolio = {
             caption: "Add another image from your final series.",
             image: ""
         }
-    ]
+    ],
     lab: [
     {
         title: "Lab Photo 1",
