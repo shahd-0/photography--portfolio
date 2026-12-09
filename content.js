@@ -5,7 +5,7 @@ const portfolio = {
     hero: {
         title: "A little piece of my world",
         caption: "Add a favorite photograph here.",
-        image: ""
+        image: "photos/silly.jpg" //photo of me , not portrait (horizontal)
     },
 
     // Profile photograph
@@ -13,10 +13,10 @@ const portfolio = {
     portrait: {
         title: "Me, in a frame",
         caption: "Add your self-portrait here.",
-        image: ""
+        image: "photos/meee.jpg"
     },
 
-    // About me photographs
+    // remove the young self picture, i dont want this section.
 
     about: [
         {
@@ -35,19 +35,49 @@ const portfolio = {
 
     challenges: [
         {
-            title: "Challenge 01",
-            caption: "Describe the challenge and your creative approach.",
-            image: ""
+            title: "Negative Space",
+            caption: "Gradient", // this is the title of the photo, not the caption. no caption
+            image: "photos/Gradient.jpg"
         },
         {
-            title: "Challenge 02",
+            title: "Natural Light",
             caption: "Add your photograph and a short reflection.",
-            image: ""
+            image: "photos/natural light.jpg"
         },
         {
-            title: "Challenge 03",
-            caption: "Tell the story behind the frame.",
-            image: ""
+            title: "One Light Source",
+            caption: "Violet Dreams", // this is the title of the photo, not the caption. no caption
+            image: "photos/Violet Dreams.jpg"
+        },
+        {
+            title: "Reflections",
+            caption: "Inverted Tree",
+            image: "photos/x.jpg"
+        },
+        {
+            title: "Fill The Frame",
+            caption: "Nature's Beauty",
+            image: "photos/textures - fill the frame (1).jpg"
+        },
+        {
+            title: "Meaningful Location",
+            caption: "My Nap Spot",
+            image: "photos/My Nap Spot.jpg"
+        },
+        {
+            title: "On The Way",
+            caption: "Yellow Branch",
+            image: "photos/IMG_1359.jpg"
+        },
+        {
+            title: "Shoot Through Something",
+            caption: "Blurry Lights",
+            image: "photos/Lamp Through Tape.jpg"
+        },
+        {
+            title: "Geometric Shapes",
+            caption: "green, white and grey",
+            image: "photos/green, white and grey.jpg"
         }
     ],
 
@@ -55,19 +85,24 @@ const portfolio = {
 
     assignments: [
         {
-            title: "Assignment 01",
-            caption: "Add a photograph and explain the assignment.",
-            image: ""
+            title: "Self-Portrait 1.0",
+            caption: "Everything and Nothing.",
+            image: "photos/everything and nothing.jpg"
         },
         {
-            title: "Assignment 02",
-            caption: "Add your work and what you learned.",
-            image: ""
+            title: "Narrative Photography",
+            caption: "Just Five More Minutes",
+            image: "photos/Just Five More Minutes.jpg"
         },
         {
-            title: "Assignment 03",
-            caption: "Add an image and your creative choices.",
-            image: ""
+            title: "Photo Series",
+            caption: "Autumn, Ahwak",
+            image: "" // how? link is this: https://youtu.be/3yIIgDkBBRo
+        },
+        {
+            title: "Self-Portrait 2.0",
+            caption: "cozy",
+            image: "photos/cozy.jpg"
         }
     ],
 
@@ -135,7 +170,7 @@ const portfolio = {
             image: "photos/Just Five More Minutes.jpg"
         }
     ],
-    lab: [
+    lab: [ // use the drift wall animaiton for these images
     {
         title: "Lab Photo 1",
         caption: "",
