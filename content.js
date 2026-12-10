@@ -102,16 +102,6 @@ const portfolio = {
 
     videoId: "3yIIgDkBBRo",
 
-    seriesPhotos: [
-
-        // Add your Autumn, Ahwak photograph paths here.
-        // Example:
-        // "photos/autumn1.jpg",
-        // "photos/autumn2.jpg",
-        // "photos/autumn3.jpg",
-
-    ],
-
     // FINAL PROJECT
 
     final: [

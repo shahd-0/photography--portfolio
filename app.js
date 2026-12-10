@@ -152,25 +152,6 @@ portfolio.assignments
 
     });
 
-// PHOTO SERIES — MASONRY
-
-portfolio.seriesPhotos.forEach(item => {
-
-    const image = typeof item === "string"
-        ? { image: item }
-        : item;
-
-    $("series-gallery").append(
-        photo(image, {
-            titles: false,
-            caption: false
-        })
-    );
-
-});
-
-$("series-empty").hidden =
-    portfolio.seriesPhotos.length > 0;
 
 // FINAL PROJECT — CURVED GALLERY
 
