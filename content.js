@@ -5,14 +5,14 @@ const portfolio = {
 
     hero: {
         title: "A little piece of my world",
-        image: "photos/silly.jpg"
+        image: "photos/silly.jpeg"
     },
 
     // ABOUT ME
 
     portrait: {
         title: "Me, in a frame",
-        image: "photos/meee.jpg"
+        image: "photos/meee.jpeg"
     },
 
     // PHOTOGRAPHY CHALLENGES
@@ -39,7 +39,7 @@ const portfolio = {
         {
             title: "Inverted Tree",
             category: "Reflections",
-            image: "photos/x.jpg"
+            image: "photos/x.png"
         },
 
         {
@@ -51,25 +51,25 @@ const portfolio = {
         {
             title: "My Nap Spot",
             category: "Meaningful Location",
-            image: "photos/My Nap Spot.jpg"
+            image: "photos/My Nap Spot.JPG"
         },
 
         {
             title: "Yellow Branch",
             category: "On The Way",
-            image: "photos/IMG_1359.jpg"
+            image: "photos/IMG_1359.JPG"
         },
 
         {
             title: "Blurry Lights",
             category: "Shoot Through Something",
-            image: "photos/Lamp Through Tape.jpg"
+            image: "photos/Lamp Through Tape.JPG"
         },
 
         {
             title: "Green, White and Grey",
             category: "Geometric Shapes",
-            image: "photos/green, white and grey.jpg"
+            image: "photos/green, white and grey.JPG"
         }
 
     ],
@@ -115,7 +115,7 @@ const portfolio = {
         {
             title: "Wall of Fame",
             caption: "My sister's famous wall of fame, covered in her favorite K-pop groups and some Gen Alpha memes.",
-            image: "photos/Wall Of Fame.jpg"
+            image: "photos/Wall Of Fame-1377.jpg"
         },
 
         {
@@ -189,11 +189,11 @@ const portfolio = {
         },
 
         {
-            image: "photos/IMG_1327.jpg"
+            image: "photos/IMG_1327.JPG"
         },
 
         {
-            image: "photos/IMG_9901 (01).jpg"
+            image: "photos/IMG_9901 (01).JPG"
         },
 
         {
@@ -201,7 +201,7 @@ const portfolio = {
         },
 
         {
-            image: "photos/meowmeow.jpg"
+            image: "photos/meowmeow.JPG"
         },
 
         {
@@ -209,19 +209,19 @@ const portfolio = {
         },
 
         {
-            image: "photos/IMG_1151.jpg"
+            image: "photos/IMG_1151.JPG"
         },
 
         {
-            image: "photos/IMG_1140.jpg"
+            image: "photos/IMG_1140.JPG"
         },
 
         {
-            image: "photos/IMG_1144.jpg"
+            image: "photos/IMG_1144.JPG"
         },
 
         {
-            image: "photos/IMG_1224.jpg"
+            image: "photos/IMG_1224.JPG"
         },
 
         {
