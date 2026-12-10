@@ -819,3 +819,85 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+/* ===================================
+   MIST PAGE TRANSITION
+=================================== */
+
+.page:not([hidden]) .mist-target {
+    animation: none !important;
+
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(20px);
+
+    transition:
+        opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 1.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    transition-delay: var(--mist-delay, 0s);
+}
+
+.page:not([hidden]) .mist-target.mist-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* Next page indicator */
+
+.scroll-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.scroll-next:hover {
+    color: var(--accent);
+}
+
+.scroll-next::after {
+    content: "↓";
+    display: inline-block;
+    font-size: 20px;
+
+    animation: scrollIndicator 2s ease-in-out infinite;
+}
+
+@keyframes scrollIndicator {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+/* Prevent unwanted overscroll */
+
+html {
+    overscroll-behavior-y: contain;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page:not([hidden]) .mist-target {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none !important;
+    }
+
+    .scroll-next::after {
+        animation: none;
+    }
+
+}

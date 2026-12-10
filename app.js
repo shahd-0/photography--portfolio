@@ -561,3 +561,282 @@ function showPage() {
 window.addEventListener("hashchange", showPage);
 
 showPage();
+// ===================================
+// MIST CONTENT ANIMATION
+// ===================================
+
+const mistSelector = [
+    ".reveal",
+    "#hero-photo",
+    "#portrait",
+    ".gallery .photo",
+    ".series",
+    ".curved-gallery",
+    ".drift-wall",
+    ".gallery-controls"
+].join(", ");
+
+const mistObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("mist-visible");
+
+            mistObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.1
+});
+
+function initializeMist() {
+
+    mistObserver.disconnect();
+
+    document.querySelectorAll(".mist-target")
+        .forEach(element => {
+            element.classList.remove("mist-visible");
+        });
+
+    const currentPage = pages.find(page => !page.hidden);
+
+    if (!currentPage) return;
+
+    const elements = currentPage.querySelectorAll(mistSelector);
+
+    elements.forEach((element, index) => {
+
+        element.classList.add("mist-target");
+
+        element.style.setProperty(
+            "--mist-delay",
+            `${(index % 5) * 0.1}s`
+        );
+
+        mistObserver.observe(element);
+
+    });
+
+}
+
+initializeMist();
+
+// ===================================
+// SCROLL BETWEEN PAGES
+// ===================================
+
+const pageNames = {
+    home: "Home",
+    about: "About Me",
+    challenges: "Challenges",
+    assignments: "Assignments",
+    final: "Final Project",
+    lab: "Lab",
+    contact: "Contact"
+};
+
+let transitionLock = 0;
+let lastWheelTime = -Infinity;
+let wheelDistance = 0;
+let canAdvance = false;
+
+function getNextPage() {
+
+    const currentIndex = pages.findIndex(
+        page => !page.hidden
+    );
+
+    return pages[currentIndex + 1];
+
+}
+
+function isAtBottom() {
+
+    const root = document.scrollingElement;
+
+    return (
+        root.scrollTop + root.clientHeight >=
+        root.scrollHeight - 10
+    );
+
+}
+
+function advancePage() {
+
+    if (
+        performance.now() < transitionLock ||
+        viewer.open ||
+        !menu.hidden
+    ) {
+        return;
+    }
+
+    const next = getNextPage();
+
+    if (!next) return;
+
+    // Finish browsing the Final Project carousel
+    // before scrolling to the Lab page.
+
+    if (
+        !document.getElementById("final").hidden &&
+        centerIndex < slides.length - 1
+    ) {
+        return;
+    }
+
+    transitionLock =
+        performance.now() + (reduced.matches ? 400 : 1800);
+
+    location.hash = next.id;
+
+}
+
+// DESKTOP AND TRACKPAD SCROLLING
+
+window.addEventListener("wheel", event => {
+
+    const now = performance.now();
+
+    if (now - lastWheelTime > 250) {
+
+        wheelDistance = 0;
+
+        canAdvance = isAtBottom();
+
+    }
+
+    lastWheelTime = now;
+
+    if (
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.deltaY <= 0 ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+    ) {
+        canAdvance = false;
+        return;
+    }
+
+    if (
+        !canAdvance ||
+        !isAtBottom() ||
+        viewer.open ||
+        !menu.hidden ||
+        now < transitionLock
+    ) {
+        canAdvance = false;
+        return;
+    }
+
+    const multiplier =
+        event.deltaMode === 1 ? 16 :
+        event.deltaMode === 2 ? window.innerHeight : 1;
+
+    wheelDistance += event.deltaY * multiplier;
+
+    if (wheelDistance >= 60) {
+
+        canAdvance = false;
+        wheelDistance = 0;
+
+        advancePage();
+
+    }
+
+}, { passive: true });
+
+// ===================================
+// MOBILE SWIPE NAVIGATION
+// ===================================
+
+let touchX = 0;
+let touchY = 0;
+let startedAtBottom = false;
+
+window.addEventListener("touchstart", event => {
+
+    startedAtBottom = false;
+
+    if (event.touches.length !== 1) return;
+
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+
+    startedAtBottom = isAtBottom();
+
+}, { passive: true });
+
+window.addEventListener("touchend", event => {
+
+    if (!startedAtBottom) return;
+
+    startedAtBottom = false;
+
+    const distanceX =
+        touchX - event.changedTouches[0].clientX;
+
+    const distanceY =
+        touchY - event.changedTouches[0].clientY;
+
+    if (
+        distanceY > 80 &&
+        distanceY > Math.abs(distanceX) &&
+        isAtBottom()
+    ) {
+
+        advancePage();
+
+    }
+
+}, { passive: true });
+
+// ===================================
+// NEXT PAGE INDICATOR
+// ===================================
+
+const nextPageLink = document.createElement("a");
+
+nextPageLink.className = "scroll-next";
+
+document.querySelector("footer").append(nextPageLink);
+
+function updateNextPageLink() {
+
+    const next = getNextPage();
+
+    nextPageLink.hidden = !next;
+
+    if (!next) return;
+
+    nextPageLink.href = "#" + next.id;
+
+    nextPageLink.textContent =
+        "Continue to " + pageNames[next.id];
+
+}
+
+updateNextPageLink();
+
+// ===================================
+// PAGE CHANGE
+// ===================================
+
+window.addEventListener("hashchange", () => {
+
+    transitionLock =
+        performance.now() + (reduced.matches ? 400 : 1800);
+
+    canAdvance = false;
+    wheelDistance = 0;
+
+    initializeMist();
+
+    updateNextPageLink();
+
+});
