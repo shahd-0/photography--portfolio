@@ -22,7 +22,7 @@ const portfolio = {
         {
             title: "Gradient",
             category: "Negative Space",
-            image: "photos/Gradient.jpg"
+            image: "photos/Gradient.JPG"
         },
 
         {
@@ -241,7 +241,7 @@ const portfolio = {
         },
 
         {
-            image: "photos/Gradient.jpg"
+            image: "photos/Gradient.JPG"
         }
 
     ]
