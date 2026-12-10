@@ -172,79 +172,64 @@ const portfolio = {
     ],
     lab: [ // use the drift wall animaiton for these images
     {
-        title: "Lab Photo 1",
-        caption: "",
-        image: "photos/lab1.jpg"
+        title: "Photo 1", //adapt to the animation, if this isnt required then remove it. 
+        image: "photos/redFlower_slowshutter.jpg"
     },
     {
-        title: "Lab Photo 2",
-        caption: "",
-        image: "photos/lab2.jpg"
+        title: "Photo 2",
+        image: "photos/IMG_1327.jpg"
     },
     {
-        title: "Lab Photo 3",
-        caption: "",
-        image: "photos/lab3.jpg"
+        title: "Photo 3",
+        image: "photos/IMG_9901 (01).jpg"
     },
     {
-        title: "Lab Photo 4",
-        caption: "",
-        image: "photos/lab4.jpg"
+        title: "Photo 4",
+        image: "photos/editedcat.jpg"
     },
     {
-        title: "Lab Photo 5",
-        caption: "",
-        image: "photos/lab5.jpg"
+        title: "Photo 5",
+        image: "photos/meowmeow.jpg"
     },
     {
-        title: "Lab Photo 6",
-        caption: "",
-        image: "photos/lab6.jpg"
+        title: "Photo 6",
+        image: "photos/leaf (1).jpg"
     },
     {
-        title: "Lab Photo 7",
-        caption: "",
-        image: "photos/lab7.jpg"
+        title: "Photo 7",
+        image: "photos/IMG_1151.jpg"
     },
     {
-        title: "Lab Photo 8",
-        caption: "",
-        image: "photos/lab8.jpg"
+        title: "Photo 8",
+        image: "photos/IMG_1140.jpg"
     },
     {
-        title: "Lab Photo 9",
-        caption: "",
-        image: "photos/lab9.jpg"
+        title: "Photo 9",
+        image: "photos/IMG_1144.jpg"
     },
     {
-        title: "Lab Photo 10",
-        caption: "",
-        image: "photos/lab10.jpg"
+        title: "Photo 10",
+        image: "photos/IMG_1224.jpg"
     },
     {
-        title: "Lab Photo 11",
-        caption: "",
-        image: "photos/lab11.jpg"
+        title: "Photo 11",
+        image: "photos/cozy.jpg"
     },
     {
-        title: "Lab Photo 12",
-        caption: "",
-        image: "photos/lab12.jpg"
+        title: "Photo 12",
+        image: "photos/Don't Test Me.jpg"
     },
     {
-        title: "Lab Photo 13",
-        caption: "",
-        image: "photos/lab13.jpg"
+        title: "Photo 13",
+        image: "photos/I Am Happy Again.jpg"
     },
     {
-        title: "Lab Photo 14",
-        caption: "",
-        image: "photos/lab14.jpg"
+        title: "Photo 14",
+        image: "photos/I Wanna Be a Grown Up.jpg"
     },
     {
-        title: "Lab Photo 15",
-        caption: "",
-        image: "photos/lab15.jpg"
+        title: "Photo 15",
+        image: "photos/Gradient.jpg"
     }
     ]
 };
