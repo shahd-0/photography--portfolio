@@ -139,7 +139,7 @@ const portfolio = {
         {
             title: "I See it, I Like It, I Want It, I Got It.",
             caption: "An obsession with snacks in one picture.",
-            image: "photos/I See it, I Like It, I Want It, I Got It.jpg"
+            image: "photos/I See It, I Like It, I Want It, I Got It.jpg"
         },
 
         {
@@ -185,7 +185,7 @@ const portfolio = {
     lab: [
 
         {
-            image: "photos/redFlower_slowshutter.jpg"
+            image: "photos/redFlower_slowshutter.JPG"
         },
 
         {
