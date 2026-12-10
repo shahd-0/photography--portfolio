@@ -820,72 +820,194 @@ footer {
     }
 }
 /* ===================================
-   MIST PAGE TRANSITION
+   EDITORIAL STATEMENTS
+=================================== */
+
+.editorial {
+    width: 100%;
+    max-width: 900px;
+    margin: clamp(50px, 9vw, 110px) auto 20px;
+    padding-top: clamp(30px, 5vw, 55px);
+
+    border-top: 1px solid var(--line);
+}
+
+.about-reflection {
+    grid-column: 1 / -1;
+}
+
+.statement-title {
+    max-width: 800px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4.8vw, 62px);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+
+    margin: 15px 0 35px;
+}
+
+.statement-title em {
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.statement-copy {
+    max-width: 720px;
+}
+
+.statement-copy p {
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.9;
+    color: var(--muted);
+
+    margin-bottom: 23px;
+}
+
+.statement-copy .statement-opening {
+    color: var(--ink);
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3vw, 35px);
+    font-weight: 400;
+    line-height: 1.45;
+
+    margin-bottom: 28px;
+}
+
+.artist-statement {
+    border-top-color: #b8cbe1;
+}
+
+.project-statement {
+    border-top-color: #cdbadd;
+}
+
+/* ===================================
+   MIST CONTENT REVEAL
 =================================== */
 
 .page:not([hidden]) .mist-target {
     animation: none !important;
 
     opacity: 0;
-    filter: blur(14px);
-    transform: translateY(20px);
+    filter: blur(9px);
+    transform: translateY(16px);
 
     transition:
-        opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-        filter 1.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-        transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        opacity 1.4s cubic-bezier(.22, .61, .36, 1),
+        filter 1.4s cubic-bezier(.22, .61, .36, 1),
+        transform 1.4s cubic-bezier(.22, .61, .36, 1);
 
     transition-delay: var(--mist-delay, 0s);
 }
 
-.page:not([hidden]) .mist-target.mist-visible {
+.page:not([hidden]) .mist-target.mist-visible,
+.page:not([hidden]) .mist-target:focus-within {
     opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    filter: none;
+    transform: none;
 }
 
-/* Next page indicator */
+/* ===================================
+   PAGE TRANSITION
+=================================== */
 
-.scroll-next {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-
-    color: var(--muted);
-    font-size: 13px;
-    text-decoration: none;
-    transition: color 0.3s ease;
+main {
+    transform-origin: center center;
 }
-
-.scroll-next:hover {
-    color: var(--accent);
-}
-
-.scroll-next::after {
-    content: "↓";
-    display: inline-block;
-    font-size: 20px;
-
-    animation: scrollIndicator 2s ease-in-out infinite;
-}
-
-@keyframes scrollIndicator {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(5px);
-    }
-}
-
-/* Prevent unwanted overscroll */
 
 html {
     overscroll-behavior-y: contain;
 }
 
-/* Accessibility */
+/* ===================================
+   PREVIOUS / NEXT PAGE LINKS
+=================================== */
+
+.page-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.scroll-next,
+.scroll-previous {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: color .3s ease;
+}
+
+.scroll-next:hover,
+.scroll-previous:hover {
+    color: var(--accent);
+}
+
+.scroll-next::after,
+.scroll-previous::before {
+    display: inline-block;
+
+    color: var(--accent);
+    font-size: 20px;
+
+    transition: transform .4s ease;
+}
+
+.scroll-next::after {
+    content: "↓";
+}
+
+.scroll-previous::before {
+    content: "↑";
+}
+
+.scroll-next:hover::after {
+    transform: translateY(5px);
+}
+
+.scroll-previous:hover::before {
+    transform: translateY(-5px);
+}
+
+/* ===================================
+   RESPONSIVE STATEMENTS
+=================================== */
+
+@media (max-width: 760px) {
+
+    .editorial {
+        margin-top: 55px;
+        padding-top: 28px;
+    }
+
+    .statement-title {
+        margin-bottom: 25px;
+    }
+
+    .statement-copy p {
+        line-height: 1.8;
+    }
+
+    .page-steps {
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+}
+
+/* ===================================
+   ACCESSIBILITY
+=================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -896,8 +1018,9 @@ html {
         transition: none !important;
     }
 
-    .scroll-next::after {
-        animation: none;
+    .scroll-next::after,
+    .scroll-previous::before {
+        transition: none;
     }
 
 }

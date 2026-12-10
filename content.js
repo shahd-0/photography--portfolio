@@ -176,6 +176,11 @@ const portfolio = {
             title: "Five More Minutes!",
             caption: "My sister's way of saying, 'I'm busy playing Roblox, don't bother me!'",
             image: "photos/Just Five More Minutes.jpg"
+        },
+
+        {
+            title: "Skincare Queen",
+            image: "photos/Skincare Queen.jpg"
         }
 
     ],
@@ -193,7 +198,7 @@ const portfolio = {
         },
 
         {
-            image: "photos/IMG_9901 (01).JPG"
+            image: "photos/IMG_9901 (1).JPG"
         },
 
         {
@@ -233,7 +238,7 @@ const portfolio = {
         },
 
         {
-            image: "photos/I Am Happy Again.jpg"
+            image: "photos/I am Happy Again.jpg"
         },
 
         {
@@ -242,6 +247,14 @@ const portfolio = {
 
         {
             image: "photos/Gradient.JPG"
+        },
+
+        {
+            image: "photos/extra3.jpeg"
+        },
+
+        {
+            image: "photos/cold_whiteBalance.jpeg"
         }
 
     ]

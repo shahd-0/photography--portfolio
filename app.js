@@ -488,79 +488,44 @@ menu.addEventListener("click", e => {
 
 });
 
-// INDEPENDENT PAGES
 
-function showPage() {
+// ===================================
+// PAGE NAVIGATION
+// ===================================
 
-    const requested = location.hash.slice(1);
+const mainElement = document.querySelector("main");
 
-    const active =
-        pages.find(page => page.id === requested)
-        || $("home");
+const pageNames = {
+    home: "Home",
+    about: "About Me",
+    challenges: "Challenges",
+    assignments: "Assignments",
+    final: "Final Project",
+    lab: "Lab",
+    contact: "Contact"
+};
 
-    // Only the selected page is visible.
+let transitioning = false;
+let currentAnimation = null;
+let transitionVersion = 0;
 
-    pages.forEach(page => {
+history.scrollRestoration = "manual";
 
-        page.hidden = page !== active;
+function getCurrentIndex() {
 
-    });
-
-    menu.querySelectorAll("a").forEach(link => {
-
-        if (link.hash === "#" + active.id) {
-
-            link.setAttribute(
-                "aria-current",
-                "page"
-            );
-
-        } else {
-
-            link.removeAttribute("aria-current");
-
-        }
-
-    });
-
-    // Load YouTube only on the Assignments page.
-
-    const video = $("series-video");
-
-    if (active.id === "assignments") {
-
-        if (!video.hasAttribute("src")) {
-
-            video.src =
-                "https://www.youtube-nocookie.com/embed/" +
-                encodeURIComponent(portfolio.videoId);
-
-        }
-
-    } else {
-
-        video.removeAttribute("src");
-
-    }
-
-    setMenu(false);
-
-    window.scrollTo({
-        top: 0,
-        behavior: "instant"
-    });
-
-    if (active.id === "final") {
-
-        scheduleCurve();
-
-    }
+    return pages.findIndex(page => !page.hidden);
 
 }
 
-window.addEventListener("hashchange", showPage);
+function getRequestedPage() {
 
-showPage();
+    const requested = location.hash.slice(1);
+
+    return pages.find(page => page.id === requested)
+        || $("home");
+
+}
+
 // ===================================
 // MIST CONTENT ANIMATION
 // ===================================
@@ -570,7 +535,10 @@ const mistSelector = [
     "#hero-photo",
     "#portrait",
     ".gallery .photo",
-    ".series",
+    ".series > .eyebrow",
+    ".series > h3",
+    ".series > .video",
+    ".series > .text-link",
     ".curved-gallery",
     ".drift-wall",
     ".gallery-controls"
@@ -600,14 +568,17 @@ function initializeMist() {
 
     document.querySelectorAll(".mist-target")
         .forEach(element => {
+
             element.classList.remove("mist-visible");
+
         });
 
     const currentPage = pages.find(page => !page.hidden);
 
     if (!currentPage) return;
 
-    const elements = currentPage.querySelectorAll(mistSelector);
+    const elements =
+        currentPage.querySelectorAll(mistSelector);
 
     elements.forEach((element, index) => {
 
@@ -618,40 +589,382 @@ function initializeMist() {
             `${(index % 5) * 0.1}s`
         );
 
-        mistObserver.observe(element);
+        if (reduced.matches) {
+
+            element.classList.add("mist-visible");
+
+        } else {
+
+            mistObserver.observe(element);
+
+        }
 
     });
 
 }
 
-initializeMist();
-
 // ===================================
-// SCROLL BETWEEN PAGES
+// PREVIOUS AND NEXT LINKS
 // ===================================
 
-const pageNames = {
-    home: "Home",
-    about: "About Me",
-    challenges: "Challenges",
-    assignments: "Assignments",
-    final: "Final Project",
-    lab: "Lab",
-    contact: "Contact"
-};
+const pageSteps = document.createElement("div");
 
-let transitionLock = 0;
-let lastWheelTime = -Infinity;
-let wheelDistance = 0;
-let canAdvance = false;
+pageSteps.className = "page-steps";
 
-function getNextPage() {
+const previousPageLink = document.createElement("a");
+previousPageLink.className = "scroll-previous";
 
-    const currentIndex = pages.findIndex(
-        page => !page.hidden
+const nextPageLink = document.createElement("a");
+nextPageLink.className = "scroll-next";
+
+pageSteps.append(
+    previousPageLink,
+    nextPageLink
+);
+
+const footer = document.querySelector("footer");
+
+footer.insertBefore(
+    pageSteps,
+    footer.lastElementChild
+);
+
+function updatePageLinks() {
+
+    const index = getCurrentIndex();
+
+    const previous = pages[index - 1];
+    const next = pages[index + 1];
+
+    previousPageLink.hidden = !previous;
+    nextPageLink.hidden = !next;
+
+    if (previous) {
+
+        previousPageLink.href = "#" + previous.id;
+
+        previousPageLink.textContent =
+            pageNames[previous.id];
+
+    }
+
+    if (next) {
+
+        nextPageLink.href = "#" + next.id;
+
+        nextPageLink.textContent =
+            pageNames[next.id];
+
+    }
+
+}
+
+// ===================================
+// DISPLAY SELECTED PAGE
+// ===================================
+
+function showPage(pageId, fromBottom = false) {
+
+    const active =
+        pages.find(page => page.id === pageId)
+        || $("home");
+
+    pages.forEach(page => {
+
+        page.hidden = page !== active;
+
+    });
+
+    menu.querySelectorAll("a").forEach(link => {
+
+        if (link.hash === "#" + active.id) {
+
+            link.setAttribute(
+                "aria-current",
+                "page"
+            );
+
+        } else {
+
+            link.removeAttribute("aria-current");
+
+        }
+
+    });
+
+    // Keep YouTube active only on Assignments.
+
+    const video = $("series-video");
+
+    if (active.id === "assignments") {
+
+        if (!video.hasAttribute("src")) {
+
+            video.src =
+                "https://www.youtube-nocookie.com/embed/" +
+                encodeURIComponent(portfolio.videoId);
+
+        }
+
+    } else {
+
+        video.removeAttribute("src");
+
+    }
+
+    setMenu(false);
+
+    updatePageLinks();
+
+    // Enter the previous page from its bottom.
+    // Enter the next page from its top.
+
+    const root = document.scrollingElement;
+
+    window.scrollTo({
+
+        top: fromBottom
+            ? root.scrollHeight - root.clientHeight
+            : 0,
+
+        behavior: "instant"
+
+    });
+
+    initializeMist();
+
+    if (active.id === "final") {
+
+        scheduleCurve();
+
+    }
+
+}
+
+// ===================================
+// SMOOTH PAGE TRANSITIONS
+// ===================================
+
+async function navigateTo(
+    pageId,
+    direction = 1,
+    fromBottom = false
+) {
+
+    if (transitioning || viewer.open) {
+
+        return;
+
+    }
+
+    const destination = pages.find(
+        page => page.id === pageId
     );
 
-    return pages[currentIndex + 1];
+    if (!destination || !destination.hidden) {
+
+        return;
+
+    }
+
+    transitioning = true;
+
+    const version = ++transitionVersion;
+
+    setMenu(false);
+
+    try {
+
+        // Fade the current page out slowly.
+
+        if (!reduced.matches) {
+
+            currentAnimation = mainElement.animate(
+                [
+                    {
+                        opacity: 1,
+                        transform: "translateY(0)"
+                    },
+                    {
+                        opacity: 0,
+                        transform:
+                            `translateY(${-direction * 24}px)`
+                    }
+                ],
+                {
+                    duration: 550,
+                    easing: "ease-in-out",
+                    fill: "forwards"
+                }
+            );
+
+            await currentAnimation.finished;
+
+        }
+
+        if (version !== transitionVersion) {
+
+            return;
+
+        }
+
+        if (location.hash !== "#" + pageId) {
+
+            history.pushState(
+                null,
+                "",
+                "#" + pageId
+            );
+
+        }
+
+        showPage(pageId, fromBottom);
+
+        const outgoingAnimation = currentAnimation;
+
+        // Reveal the new page gently.
+
+        if (!reduced.matches) {
+
+            currentAnimation = mainElement.animate(
+                [
+                    {
+                        opacity: 0,
+                        transform:
+                            `translateY(${direction * 24}px)`
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0)"
+                    }
+                ],
+                {
+                    duration: 950,
+                    easing:
+                        "cubic-bezier(.22, .61, .36, 1)",
+                    fill: "both"
+                }
+            );
+
+            outgoingAnimation?.cancel();
+
+            await currentAnimation.finished;
+
+        } else {
+
+            outgoingAnimation?.cancel();
+
+        }
+
+    } catch (error) {
+
+        // An animation may be cancelled when using
+        // the browser's Back or Forward buttons.
+
+    } finally {
+
+        if (version === transitionVersion) {
+
+            currentAnimation?.cancel();
+
+            currentAnimation = null;
+
+            transitioning = false;
+
+            resetWheelGesture();
+
+        }
+
+    }
+
+}
+
+// ===================================
+// HAMBURGER MENU AND PAGE LINKS
+// ===================================
+
+document.addEventListener("click", event => {
+
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return;
+    }
+
+    const id = link.hash.slice(1);
+
+    const destinationIndex = pages.findIndex(
+        page => page.id === id
+    );
+
+    if (destinationIndex < 0) return;
+
+    event.preventDefault();
+
+    const currentIndex = getCurrentIndex();
+
+    if (destinationIndex === currentIndex) {
+
+        setMenu(false);
+
+        window.scrollTo({
+            top: 0,
+            behavior: reduced.matches ? "instant" : "smooth"
+        });
+
+        return;
+
+    }
+
+    const direction =
+        destinationIndex > currentIndex ? 1 : -1;
+
+    navigateTo(id, direction);
+
+});
+
+// ===================================
+// SCROLL NAVIGATION
+// ===================================
+
+// Increase this value to require more scrolling
+// before changing pages.
+
+const SCROLL_THRESHOLD = 270;
+
+// Minimum gesture duration in milliseconds.
+
+const MIN_GESTURE_TIME = 180;
+
+// Time between separate scroll gestures.
+
+const GESTURE_GAP = 450;
+
+let wheelDistance = 0;
+let wheelDirection = 0;
+let gestureStart = 0;
+let lastWheelTime = -Infinity;
+let gestureAllowed = false;
+
+function resetWheelGesture() {
+
+    wheelDistance = 0;
+    wheelDirection = 0;
+    gestureStart = 0;
+    gestureAllowed = false;
+
+}
+
+function isAtTop() {
+
+    return document.scrollingElement.scrollTop <= 10;
 
 }
 
@@ -666,177 +979,295 @@ function isAtBottom() {
 
 }
 
-function advancePage() {
+function isAtEdge(direction) {
+
+    return direction > 0
+        ? isAtBottom()
+        : isAtTop();
+
+}
+
+function moveBetweenPages(direction) {
 
     if (
-        performance.now() < transitionLock ||
+        transitioning ||
         viewer.open ||
         !menu.hidden
     ) {
         return;
     }
 
-    const next = getNextPage();
+    const index = getCurrentIndex();
 
-    if (!next) return;
+    const destination = pages[index + direction];
 
-    // Finish browsing the Final Project carousel
-    // before scrolling to the Lab page.
+    if (!destination) return;
+
+    // Preserve the independent final-project carousel.
+    // Visitors must reach its last photograph before
+    // advancing to Lab through scrolling.
 
     if (
-        !document.getElementById("final").hidden &&
+        direction > 0 &&
+        pages[index].id === "final" &&
         centerIndex < slides.length - 1
     ) {
+
         return;
+
     }
 
-    transitionLock =
-        performance.now() + (reduced.matches ? 400 : 1800);
-
-    location.hash = next.id;
+    navigateTo(
+        destination.id,
+        direction,
+        direction < 0
+    );
 
 }
 
-// DESKTOP AND TRACKPAD SCROLLING
+// ===================================
+// DESKTOP SCROLL AND TRACKPAD
+// ===================================
 
 window.addEventListener("wheel", event => {
 
     const now = performance.now();
 
-    if (now - lastWheelTime > 250) {
-
-        wheelDistance = 0;
-
-        canAdvance = isAtBottom();
-
-    }
+    const newGesture =
+        now - lastWheelTime > GESTURE_GAP;
 
     lastWheelTime = now;
 
     if (
         event.ctrlKey ||
         event.shiftKey ||
-        event.deltaY <= 0 ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        event.deltaY === 0
     ) {
-        canAdvance = false;
+
+        resetWheelGesture();
+
         return;
+
     }
 
     if (
-        !canAdvance ||
-        !isAtBottom() ||
+        transitioning ||
         viewer.open ||
-        !menu.hidden ||
-        now < transitionLock
+        !menu.hidden
     ) {
-        canAdvance = false;
+
+        resetWheelGesture();
+
         return;
+
+    }
+
+    const direction = Math.sign(event.deltaY);
+
+    if (
+        newGesture ||
+        direction !== wheelDirection
+    ) {
+
+        // The gesture must begin at a page boundary.
+        // Reaching the bottom while reading normally
+        // will not immediately change the page.
+
+        wheelDistance = 0;
+
+        wheelDirection = direction;
+
+        gestureStart = now;
+
+        gestureAllowed = isAtEdge(direction);
+
+    }
+
+    if (
+        !gestureAllowed ||
+        !isAtEdge(direction)
+    ) {
+
+        gestureAllowed = false;
+
+        return;
+
     }
 
     const multiplier =
         event.deltaMode === 1 ? 16 :
         event.deltaMode === 2 ? window.innerHeight : 1;
 
-    wheelDistance += event.deltaY * multiplier;
+    wheelDistance += Math.abs(
+        event.deltaY * multiplier
+    );
 
-    if (wheelDistance >= 60) {
+    const gestureDuration = now - gestureStart;
 
-        canAdvance = false;
-        wheelDistance = 0;
+    if (
+        wheelDistance >= SCROLL_THRESHOLD &&
+        gestureDuration >= MIN_GESTURE_TIME
+    ) {
 
-        advancePage();
+        resetWheelGesture();
+
+        moveBetweenPages(direction);
 
     }
 
-}, { passive: true });
+}, {
+    passive: true
+});
 
 // ===================================
 // MOBILE SWIPE NAVIGATION
 // ===================================
 
-let touchX = 0;
-let touchY = 0;
-let startedAtBottom = false;
+let touchGesture = null;
 
 window.addEventListener("touchstart", event => {
 
-    startedAtBottom = false;
-
-    if (event.touches.length !== 1) return;
-
-    touchX = event.touches[0].clientX;
-    touchY = event.touches[0].clientY;
-
-    startedAtBottom = isAtBottom();
-
-}, { passive: true });
-
-window.addEventListener("touchend", event => {
-
-    if (!startedAtBottom) return;
-
-    startedAtBottom = false;
-
-    const distanceX =
-        touchX - event.changedTouches[0].clientX;
-
-    const distanceY =
-        touchY - event.changedTouches[0].clientY;
+    touchGesture = null;
 
     if (
-        distanceY > 80 &&
-        distanceY > Math.abs(distanceX) &&
-        isAtBottom()
+        event.touches.length !== 1 ||
+        transitioning ||
+        viewer.open ||
+        !menu.hidden
     ) {
+        return;
+    }
 
-        advancePage();
+    touchGesture = {
+
+        x: event.touches[0].clientX,
+
+        y: event.touches[0].clientY,
+
+        atTop: isAtTop(),
+
+        atBottom: isAtBottom()
+
+    };
+
+}, {
+    passive: true
+});
+
+window.addEventListener("touchmove", event => {
+
+    if (event.touches.length !== 1) {
+
+        touchGesture = null;
 
     }
 
-}, { passive: true });
+}, {
+    passive: true
+});
+
+window.addEventListener("touchcancel", () => {
+
+    touchGesture = null;
+
+});
+
+window.addEventListener("touchend", event => {
+
+    if (!touchGesture) return;
+
+    const start = touchGesture;
+
+    touchGesture = null;
+
+    const touch = event.changedTouches[0];
+
+    if (!touch) return;
+
+    const distanceX = start.x - touch.clientX;
+    const distanceY = start.y - touch.clientY;
+
+    // Ignore horizontal swipes, particularly
+    // within the final-project gallery.
+
+    if (
+        Math.abs(distanceY) < 140 ||
+        Math.abs(distanceY) <= Math.abs(distanceX)
+    ) {
+
+        return;
+
+    }
+
+    // Swipe upward to move to the next page.
+
+    if (
+        distanceY > 0 &&
+        start.atBottom &&
+        isAtBottom()
+    ) {
+
+        moveBetweenPages(1);
+
+    }
+
+    // Swipe downward to return to the previous page.
+
+    if (
+        distanceY < 0 &&
+        start.atTop &&
+        isAtTop()
+    ) {
+
+        moveBetweenPages(-1);
+
+    }
+
+}, {
+    passive: true
+});
 
 // ===================================
-// NEXT PAGE INDICATOR
+// BROWSER BACK / FORWARD NAVIGATION
 // ===================================
 
-const nextPageLink = document.createElement("a");
+function synchronizeRoute() {
 
-nextPageLink.className = "scroll-next";
+    const destination = getRequestedPage();
 
-document.querySelector("footer").append(nextPageLink);
+    if (!destination.hidden && !transitioning) {
 
-function updateNextPageLink() {
+        return;
 
-    const next = getNextPage();
+    }
 
-    nextPageLink.hidden = !next;
+    transitionVersion++;
 
-    if (!next) return;
+    currentAnimation?.cancel();
 
-    nextPageLink.href = "#" + next.id;
+    currentAnimation = null;
 
-    nextPageLink.textContent =
-        "Continue to " + pageNames[next.id];
+    transitioning = false;
+
+    resetWheelGesture();
+
+    showPage(destination.id);
 
 }
 
-updateNextPageLink();
+window.addEventListener(
+    "popstate",
+    synchronizeRoute
+);
+
+window.addEventListener(
+    "hashchange",
+    synchronizeRoute
+);
 
 // ===================================
-// PAGE CHANGE
+// INITIALIZE WEBSITE
 // ===================================
 
-window.addEventListener("hashchange", () => {
-
-    transitionLock =
-        performance.now() + (reduced.matches ? 400 : 1800);
-
-    canAdvance = false;
-    wheelDistance = 0;
-
-    initializeMist();
-
-    updateNextPageLink();
-
-});
+showPage(getRequestedPage().id);
